@@ -8,3 +8,4 @@
 ## 章节目录
 
 1. [傅里叶变换](https://xsy070709.github.io/mpe/01-fourier-transform/)
+2. [常微分方程](https://xsy070709.github.io/mpe/02-ordinary-differential-equations/)：一阶线性方程、二阶线性方程、Euler 方程与 Laplace 变换。

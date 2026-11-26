@@ -3,5 +3,6 @@
 讲义随课程进度更新。
 
 - [第一章 傅里叶变换](01-fourier-transform.md)
+- [第二章 常微分方程](02-ordinary-differential-equations.md)
 
 PDF 可离线阅读，附可点击目录和书签。

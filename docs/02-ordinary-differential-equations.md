@@ -162,120 +162,38 @@ $$
 }
 $$
 
-> **附注：**比值要求分母不为零，即 $y_{p3}(x_0)\ne y_{p1}(x_0)$。由上式，这也保证 $y_{p3}(x)-y_{p1}(x)$ 在所讨论的区间内不为零。
+比值要求分母不为零，即 $y_{p3}(x_0)\ne y_{p1}(x_0)$。由上式，这也保证 $y_{p3}(x)-y_{p1}(x)$ 在所讨论的区间内不为零。
 
-### 四、常系数情形下解的渐近行为
+### 四、常系数方程的渐近行为
 
-若
-
-$$
-p(x)=\alpha\in\mathbb R\setminus\{0\},
-$$
-
-则方程为
+设 $f$ 连续且 $\lim_{x\to+\infty}f(x)=A$ 为有限数。考虑 $y'+\alpha y=f(x)$，其中 $\alpha$ 为非零实常数。积分因子法给出
 
 $$
-y'+\alpha y=q(x),
+y(x)=\frac{y(x_0)+\displaystyle\int_{x_0}^xf(t)e^{\alpha(t-x_0)}\,dt}{e^{\alpha(x-x_0)}}.
 $$
 
-其解为
+**当 $\alpha>0$ 时，所有解都趋于同一极限。** 分母趋于正无穷，分子与分母的导数之比为 $f(x)/\alpha$。由分母趋于无穷的洛必达法则，
 
 $$
-y(x)=
-\frac{
-y(x_0)+
-\displaystyle\int_{x_0}^{x}q(t)e^{\alpha(t-x_0)}\,dt
-}{
-e^{\alpha(x-x_0)}
-}.
+\lim_{x\to+\infty}y(x)=\lim_{x\to+\infty}\frac{f(x)}{\alpha}=\frac A\alpha .
 $$
 
-设
+初值相差 $C$ 的两个解之差为 $Ce^{-\alpha(x-x_0)}$，随 $x$ 增大而消失。
+
+**当 $\alpha<0$ 时，只有一个初值给出有界解。** 此时分母趋于零。由于 $f$ 有界，分子中的积分绝对收敛。若要使解有界，分子必须同时趋于零，故
 
 $$
-\lim_{x\to+\infty}q(x)=q_\infty.
+\boxed{y(x_0)=-\int_{x_0}^\infty f(t)e^{\alpha(t-x_0)}\,dt}.
 $$
 
-#### 1. $\alpha>0$
-
-当 $x\to+\infty$ 时，
+取这个初值，原式的分子只剩尾积分的相反数。再次使用洛必达法则可得
 
 $$
-e^{\alpha(x-x_0)}\to+\infty.
+y(x)=\frac{-\displaystyle\int_x^\infty f(t)e^{\alpha(t-x_0)}\,dt}{e^{\alpha(x-x_0)}}
+\longrightarrow \frac A\alpha .
 $$
 
-利用 L'Hospital 法则，
-
-$$
-\begin{aligned}
-\lim_{x\to+\infty}y(x)
-&=
-\lim_{x\to+\infty}
-\frac{q(x)e^{\alpha(x-x_0)}}
-{\alpha e^{\alpha(x-x_0)}}\\
-&=\lim_{x\to+\infty}\frac{q(x)}{\alpha}\\
-&=\boxed{\frac{q_\infty}{\alpha}}.
-\end{aligned}
-$$
-
-#### 2. $\alpha<0$
-
-当 $x\to+\infty$ 时，
-
-$$
-e^{\alpha(x-x_0)}\to0.
-$$
-
-使分子也趋于零的初值为
-
-$$
-\boxed{
-y(x_0)=
--\int_{x_0}^{+\infty}
-q(t)e^{\int_{x_0}^{t}p(s)\,ds}\,dt
-=
--\int_{x_0}^{+\infty}
-q(t)e^{\alpha(t-x_0)}\,dt.
-}
-$$
-
-此时
-
-$$
-\begin{aligned}
-y(x)
-&=
-\frac{
--\displaystyle\int_{x_0}^{+\infty}q(t)e^{\alpha(t-x_0)}\,dt
-+
-\displaystyle\int_{x_0}^{x}q(t)e^{\alpha(t-x_0)}\,dt
-}{
-e^{\alpha(x-x_0)}
-}\\
-&=
-\frac{
--\displaystyle\int_{x}^{+\infty}q(t)e^{\alpha(t-x_0)}\,dt
-}{
-e^{\alpha(x-x_0)}
-}.
-\end{aligned}
-$$
-
-再次利用 L'Hospital 法则，
-
-$$
-\begin{aligned}
-\lim_{x\to+\infty}y(x)
-&=
-\lim_{x\to+\infty}
-\frac{q(x)e^{\alpha(x-x_0)}}
-{\alpha e^{\alpha(x-x_0)}}\\
-&=\lim_{x\to+\infty}\frac{q(x)}{\alpha}\\
-&=\boxed{\frac{q_\infty}{\alpha}}.
-\end{aligned}
-$$
-
-> **附注：**上述极限结论以 $q_\infty$ 为有限值、并具备相应求导和积分条件为前提。$\alpha<0$ 时，结论对应上面选定的初值；若初值与该值相差一个非零常数，解中会多出随 $x\to+\infty$ 增长的项 $Ce^{-\alpha(x-x_0)}$，不能对任意初值都断言极限为 $q_\infty/\alpha$。
+若初值偏离上述值 $C\ne0$，解中便多出指数增长项 $Ce^{-\alpha(x-x_0)}$，这也证明了有界解的唯一性。
 
 ## 第二节 二阶常微分方程
 
@@ -358,7 +276,7 @@ $$
 
 ![简谐振动的相轨迹；箭头表示自变量增大的方向。](assets/ode-phase.png)
 
-图 1　$y=\cos 2x$ 的相轨迹。
+图 2.1　$y=\cos 2x$ 的相轨迹。
 
 ### 三、从解的形式看增长与振荡
 
@@ -376,7 +294,7 @@ $$
 
 ![指数因子引起的振幅增长、等幅与衰减。](assets/ode-oscillation.png)
 
-图 2　$y=e^{ax}\cos 2x$。虚线为包络 $y=\pm e^{ax}$；各图独立设定纵轴范围。
+图 2.2　$y=e^{ax}\cos 2x$。虚线为包络 $y=\pm e^{ax}$；各图独立设定纵轴范围。
 
 **向一个方向衰减，并不等于在整条实轴上有界。** 例如 $e^{-x}$ 在 $x\to+\infty$ 时趋于零，却在 $x\to-\infty$ 时无界。对实常系数方程 $y''+\alpha y'+\beta y=0$，所有解在整条实轴上有界，要求两个特征根都是非零纯虚数，即
 
@@ -386,7 +304,7 @@ $$
 
 此时方程化为简谐振动方程；若 $\alpha=\beta=0$，通解含有 $C_2x$，仍不能保证所有解有界。
 
-> **振幅与函数极限。** 振幅包络增长时，非零振荡解仍会反复经过零点，因此不能据此断言 $|y(x)|\to+\infty$。
+**振幅与函数极限。** 振幅包络增长时，非零振荡解仍会反复经过零点，因此不能据此断言 $|y(x)|\to+\infty$。
 
 ### 四、Wronskian 行列式
 
@@ -476,103 +394,111 @@ $$
 
 ### 六、由已知解构造另一解
 
-设已知 $y''+p(x)y'+q(x)y=0$ 的一个非零解 $y_0(x)$，求一个与它线性无关的解。在 $y_0$ 不为零的区间内，令
+设已知 $y''+p(x)y'+q(x)y=0$ 的一个非零解 $y_1(x)$，求一个与它线性无关的解。在 $y_1$ 不为零的区间内，令
 
 $$
-y(x)=y_0(x)v(x).
+y(x)=y_1(x)v(x).
 $$
 
 这一代换把已知的解提取出来，只需求剩下的因子 $v$。展开导数并代入原方程：
 
 $$
 \begin{aligned}
-y'&=y_0'v+y_0v',\\
-y''&=y_0''v+2y_0'v'+y_0v'',\\
-0&=\underbrace{(y_0''+py_0'+qy_0)}_{=0}v
- +(2y_0'+py_0)v'+y_0v''.
+y'&=y_1'v+y_1v',\\
+y''&=y_1''v+2y_1'v'+y_1v'',\\
+0&=\underbrace{(y_1''+py_1'+qy_1)}_{=0}v
+ +(2y_1'+py_1)v'+y_1v''.
 \end{aligned}
 $$
 
-由于 $y_0$ 已经满足原方程，不含导数的 $v$ 项消去。令 $u=v'$，便把方程降为一阶：
+由于 $y_1$ 已经满足原方程，不含导数的 $v$ 项消去。令 $u=v'$，便把方程降为一阶：
 
 $$
-u'+\left(p+2\frac{y_0'}{y_0}\right)u=0
+u'+\left(p+2\frac{y_1'}{y_1}\right)u=0
 \quad\Longrightarrow\quad
-u(x)=C\,\frac{e^{-\int_{x_0}^{x}p(t)\,dt}}{y_0^2(x)}.
+u(x)=C\,\frac{e^{-\int_{x_0}^{x}p(t)\,dt}}{y_1^2(x)}.
 $$
 
-取 $C=1$，再积分并乘回 $y_0$，就得到所求的另一个解：
+取 $C=1$，再积分并乘回 $y_1$，就得到所求的另一个解：
 
 $$
-\boxed{y_2(x)=y_0(x)\int_{x_0}^{x}
-\frac{e^{-\int_{x_0}^{t}p(s)\,ds}}{y_0^2(t)}\,dt}.
+\boxed{y_2(x)=y_1(x)\int_{x_0}^{x}
+\frac{e^{-\int_{x_0}^{t}p(s)\,ds}}{y_1^2(t)}\,dt}.
 $$
 
-它与 $y_0$ 是否线性无关，可以直接用 Wronskian 检验。记积分为 $v(x)$，则
+它与 $y_1$ 是否线性无关，可以直接用 Wronskian 检验。记积分为 $v(x)$，则
 
 $$
 \begin{aligned}
-W[y_0,y_2]
-&=y_0(y_0'v+y_0v')-y_0'(y_0v)\\
-&=y_0^2v'=e^{-\int_{x_0}^{x}p(t)\,dt}\ne0.
+W[y_1,y_2]
+&=y_1(y_1'v+y_1v')-y_1'(y_1v)\\
+&=y_1^2v'=e^{-\int_{x_0}^{x}p(t)\,dt}\ne0.
 \end{aligned}
 $$
 
-因此 $y_0,y_2$ 构成基本解组，通解为 $y=C_1y_0+C_2y_2$。这里要求分母中的 $y_0$ 不为零；若已知解存在零点，应先在不含其零点的区间内使用此积分公式。
+因此 $y_1,y_2$ 构成基本解组，通解为 $y=C_1y_1+C_2y_2$。这里要求分母中的 $y_1$ 不为零；若已知解存在零点，应先在不含其零点的区间内使用此积分公式。
 
 ### 七、初值常数与 Wronskian 方法
 
-在已知解 $y_0$ 不为零的区间内，记
+在已知解 $y_1$ 不为零的区间内，记
 
 $$
 P(x)=\int_{x_0}^{x}p(t)\,dt,\qquad
-\Phi(x)=\int_{x_0}^{x}\frac{e^{-P(t)}}{y_0^2(t)}\,dt.
+\Phi(x)=\int_{x_0}^{x}\frac{e^{-P(t)}}{y_1^2(t)}\,dt.
 $$
 
-上一部分取常数为 $1$，得到了 $y_2=y_0\Phi$。若保留代换 $y=y_0v$ 中的初值，降阶方程给出
+由降阶法已经得到 $y_2=y_1\Phi$。若保留代换 $y=y_1v$ 中的初值，降阶方程给出
 
 $$
-v'(x)=v'(x_0)\frac{y_0^2(x_0)}{y_0^2(x)}e^{-P(x)}.
+v'(x)=v'(x_0)\frac{y_1^2(x_0)}{y_1^2(x)}e^{-P(x)}.
 $$
 
-再积分并乘回 $y_0$，就得到包含两个初值常数的表达式：
+再积分并乘回 $y_1$，就得到包含两个初值常数的表达式：
 
 $$
-\boxed{y(x)=y_0(x)\bigl[v(x_0)+v'(x_0)y_0^2(x_0)\Phi(x)\bigr]}.
+\boxed{y(x)=y_1(x)\bigl[v(x_0)+v'(x_0)y_1^2(x_0)\Phi(x)\bigr]}.
 $$
 
-若 $v'(x_0)=0$，所得解只是 $y_0$ 的常数倍。若取 $v(x_0)=0$、$v'(x_0)=1$，则所得解为 $y_0^2(x_0)y_0(x)\Phi(x)$；它与 $y_2=y_0\Phi$ 相差一个非零常数倍，同样线性无关。
+若 $v'(x_0)=0$，所得解只是 $y_1$ 的常数倍。取 $v(x_0)=0$、$v'(x_0)=1/y_1^2(x_0)$，便有 $y_2=y_1\Phi$。
 
 **直接从 Wronskian 出发。** 也可以不展开二阶导数，而把待求解记为 $\bar y$，并令
 
 $$
-Q(x)=W[y_0,\bar y]=y_0\bar y'-y_0'\bar y.
+W(x)=W[y_1,\bar y]=y_1\bar y'-y_1'\bar y.
 $$
 
-Abel 公式给出 $Q(x)=Q(x_0)e^{-P(x)}$。除以 $y_0$ 后，原问题转化为关于 $\bar y$ 的一阶线性方程：
+Abel 公式给出 $W(x)=W(x_0)e^{-P(x)}$。除以 $y_1$ 后，原问题转化为关于 $\bar y$ 的一阶线性方程：
 
 $$
-\bar y'-\frac{y_0'}{y_0}\bar y
-=\frac{Q(x_0)e^{-P(x)}}{y_0}.
+\bar y'-\frac{y_1'}{y_1}\bar y
+=\frac{W(x_0)e^{-P(x)}}{y_1}.
 $$
 
-其积分因子可取 $1/y_0$。等价地，直接对比值求导：
+取积分因子 $y_1(x_0)/y_1(x)$，乘入方程并约去常数 $y_1(x_0)$，得到
 
 $$
-\left(\frac{\bar y}{y_0}\right)'
-=\frac{y_0\bar y'-y_0'\bar y}{y_0^2}
-=Q(x_0)\frac{e^{-P(x)}}{y_0^2(x)}.
+\left(\frac{\bar y}{y_1}\right)'
+=\frac{y_1\bar y'-y_1'\bar y}{y_1^2}
+=W(x_0)\frac{e^{-P(x)}}{y_1^2(x)}.
 $$
 
 因此
 
 $$
-\boxed{\bar y(x)=y_0(x)\left[\frac{\bar y(x_0)}{y_0(x_0)}+Q(x_0)\Phi(x)\right]}.
+\boxed{\bar y(x)=y_1(x)\left[\frac{\bar y(x_0)}{y_1(x_0)}+W(x_0)\Phi(x)\right]}.
 $$
 
-由于 $Q'+pQ=y_0(\bar y''+p\bar y'+q\bar y)$，所构造的 $\bar y$ 也确实满足原方程。
+由于 $W'+pW=y_1(\bar y''+p\bar y'+q\bar y)$，所构造的 $\bar y$ 也确实满足原方程。
 
-取 $\bar y(x_0)=0$、$Q(x_0)=1$，仍得到 $\bar y=y_0\Phi$。两种方法中的常数通过 $Q(x_0)=y_0^2(x_0)v'(x_0)$ 联系起来，给出的是同一组解。
+取 $\bar y(x_0)=0$、$W(x_0)=1$，仍得到 $\bar y=y_1\Phi$。两种方法中的常数通过 $W(x_0)=y_1^2(x_0)v'(x_0)$ 联系起来，给出的是同一组解。
+
+**例　从一个解恢复重根对应的解。** 对 $y''-2y'+y=0$，已知 $y_1=e^x$。取 $x_0=0$，有 $P(t)=-2t$，故
+
+$$
+y_2=e^x\int_0^x\frac{e^{2t}}{e^{2t}}\,dt=xe^x.
+$$
+
+重根情形中的因子 $x$ 来自一次积分。
 
 ### 八、非齐次方程的积分特解
 
@@ -673,7 +599,6 @@ $$
 
 在 $x<0$ 的区间内，可将各式中的 $x^r$、$\ln x$ 分别换为 $|x|^r$、$\ln|x|$。$x=0$ 是方程的奇点，不能把正、负半轴上的通解不加条件地当作跨越零点的同一个初值问题。
 
-
 ### 十、常系数非齐次方程的积分核
 
 考虑 $y''+ay'+by=f(x)$，其中 $a,b$ 为实常数，$f$ 连续。由于系数不随 $x$ 变化，积分核只依赖差值 $s=x-t$。设 $g$ 满足
@@ -724,7 +649,14 @@ $$
 y''+n^2y=f(x),\qquad n\in\mathbb N^+.
 $$
 
-取 $x_0=0$，定义 $A(x)=\int_0^x f(t)\cos nt\,dt$、$B(x)=\int_0^x f(t)\sin nt\,dt$。利用正弦差角公式，零初值特解写为
+取 $y_1=\cos nx,\ y_2=\sin nx$。此时 $W=n$，分子行列式为 $\cos nt\sin nx-\sin nt\cos nx$，于是
+
+$$
+y(x)=C_1\cos nx+C_2\sin nx+y^*(x),\qquad
+y^*(x)=\frac1n\int_0^x\sin n(x-t)f(t)\,dt.
+$$
+
+定义 $A(x)=\int_0^x f(t)\cos nt\,dt$、$B(x)=\int_0^x f(t)\sin nt\,dt$。利用正弦差角公式，零初值特解写为
 
 $$
 y^*(x)=\frac{\sin nx}{n}A(x)-\frac{\cos nx}{n}B(x).
@@ -751,15 +683,36 @@ $$
 
 必要性也可由原方程分别乘 $\cos nx$、$\sin nx$ 后分部积分得到。充分性则来自初值唯一性：在上述条件下，$y(x+2\pi)$ 与 $y(x)$ 满足同一方程且在 $0$ 处具有相同初值，所以处处相等。这里用到了外力 $f$ 的周期性。
 
-若 $f=a_0/2+\sum_{k\ge1}(a_k\cos kx+b_k\sin kx)$，条件等价于 $a_n=b_n=0$，即外力在固有频率上的两个 Fourier 分量都为零。条件满足时，每个解都是 $2\pi$ 周期解；不满足时，没有这样的周期解。
-
-**共振例。** 取 $f(x)=\cos nx$，零初值特解为
+**一个周期内积累的变化。** 令
 
 $$
-y^*(x)=\frac{x\sin nx}{2n}.
+a_n=\frac1\pi\int_0^{2\pi} f(t)\cos nt\,dt,\qquad
+b_n=\frac1\pi\int_0^{2\pi} f(t)\sin nt\,dt.
 $$
 
-它含随 $x$ 增长的因子，不能由添加周期的齐次解消除。这正对应 $\int_0^{2\pi}\cos^2nt\,dt=\pi\ne0$。
+由被积函数的周期性，$A(x+2\pi)-A(x)=\pi a_n$，$B(x+2\pi)-B(x)=\pi b_n$。齐次解在平移一个周期后不变。对任意解重复平移 $j$ 次，得到
+
+$$
+\boxed{y(x+2j\pi)-y(x)=\frac{j\pi}{n}\bigl(a_n\sin nx-b_n\cos nx\bigr)}.
+$$
+
+若 $a_n=b_n=0$，每个解都以 $2\pi$ 为周期。若其中至少有一个非零，选取一个使括号不为零的 $x$，令 $j\to\infty$，就得到一列绝对值趋于无穷的函数值。故每个解都无界。特别地，仅检查 $y(2j\pi)$ 可能漏掉 $a_n$ 引起的增长。
+
+**例　频率相同的外力。** 取 $f(x)=A_0\cos mx$，$m$ 为正整数。利用三角函数的正交性，$m\ne n$ 时两个积分都为零。直接求得零初值特解
+
+$$
+y^*(x)=
+\begin{cases}
+\dfrac{A_0}{n^2-m^2}\bigl(\cos mx-\cos nx\bigr),&m\ne n,\\[5pt]
+\dfrac{A_0 x}{2n}\sin nx,&m=n.
+\end{cases}
+$$
+
+令实参数 $m\to n$，第一式的分子和分母同时趋于零，对 $m$ 求导取比便得到第二式。共振时，解仍反复过零，但振幅随 $x$ 线性增长。
+
+![同频外力和异频外力下的响应](assets/resonance.png)
+
+图 2.3　取 $A_0=1,\ n=2$。左图为 $m=1$ 的有界响应，右图为 $m=2$ 的共振响应，虚线为 $y=\pm x/4$。
 
 ### 十二、RL 电路的受迫响应
 
@@ -801,9 +754,9 @@ $$
 
 ![RL 电路的完整响应、稳态与暂态。](assets/ode-rl-response.png)
 
-图 3　$\alpha=0.6,\ \beta=1,\ \omega=2$ 时的完整电流、稳态与暂态。
+图 2.4　$\alpha=0.6,\ \beta=1,\ \omega=2$ 时的完整电流、稳态与暂态。
 
-## Laplace 变换
+## 第三节 Laplace 变换
 
 ### 一、定义与收敛半平面
 
@@ -839,7 +792,7 @@ $$
 \qquad F(c+i\omega)=2\pi\widehat g_c(\omega).
 $$
 
-若 $f$ 在有限区间内分段光滑，Fourier 反演给出：在连续点 $t>0$，
+由 Fourier 反演可知，若 $f$ 在每个有限区间分段光滑，则在连续点 $t>0$，
 
 $$
 \boxed{f(t)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}F(p)e^{pt}\,dp}.
@@ -885,7 +838,7 @@ $$
 \boxed{\mathcal L\{f(kt)\}(p)=\frac1kF\!\left(\frac pk\right)}.
 $$
 
-若原收敛半平面是 $\operatorname{Re}p>\alpha$，变换后可取 $\operatorname{Re}p>k\alpha$。例如 $\mathcal L\{\sin kt\}=k/(p^2+k^2)$。
+若原收敛半平面是 $\operatorname{Re}p>\alpha$，变换后可取 $\operatorname{Re}p>k\alpha$。取 $f(t)=\sin t$ 即得 $\mathcal L\{\sin kt\}=k/(p^2+k^2)$。
 
 ### 三、微分、积分与乘以时间
 

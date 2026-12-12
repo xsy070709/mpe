@@ -21,7 +21,7 @@ $$
 
 ### 1. 三角函数系的正交性
 
-由欧拉公式 $2\cos\theta=e^{i\theta}+e^{-i\theta}$，可得
+由欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$，可得
 
 $$
 \cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta,
@@ -55,8 +55,6 @@ $$
 $$
 
 当 $k\ne m$ 时，余弦与余弦的乘积在 $[-l,l]$ 上的积分为零；当 $k=m$ 时，利用 $2\cos^2\alpha=1+\cos 2\alpha$，积分等于 $l$。同理可得其余正交关系。
-
-> **附注：**板书中用于推导正弦与余弦正交性的积化和差式，右侧写作两个余弦之差；该式对应的是 $2\sin\alpha\sin\beta$。正弦与余弦的乘积也可直接利用奇偶性得到积分为零。板书末尾关于完备性的等式右侧仍含 $x$，不能直接与左侧的定积分相等，因此这里保留上述正交关系，不将该式作为结论使用。
 
 ### 2. 傅里叶系数
 
@@ -123,7 +121,13 @@ $$
 
 ## 二、傅里叶积分
 
-当周期 $2l$ 趋于无穷，满足适当条件的函数可表示为傅里叶积分：
+把实轴上的函数限制在 $[-l,l]$ 上作周期延拓，记 $\Delta\omega=\pi/l$。复系数可写成
+
+$$
+C_k=\left[\frac1{2\pi}\int_{-l}^{l} f(t)e^{-i\omega_k t}\,dt\right]\Delta\omega.
+$$
+
+当 $l\to\infty$ 时，离散频率逐渐变密，级数中的求和对应频率积分。若 $f$ 绝对可积且在每个有限区间分段光滑，傅里叶积分定理给出下列实形式（在连续点取值）
 
 $$
 f(x)=\int_0^\infty A(\omega)\cos\omega x\,d\omega
@@ -140,8 +144,6 @@ $$
 
 在间断点，积分表示的值取左右极限的平均值。
 
-> **附注：**板书中将 $\int_{-\infty}^{\infty}|f(x)|\,dx<\infty$ 推至 $\lim_{x\to\pm\infty}f(x)=0$。绝对可积本身不足以保证该极限成立；需要另外的条件。绝对可积可以保证傅里叶系数中的常数项 $a_0$ 在 $l\to\infty$ 时趋于零。
-
 若 $f$ 是偶函数，则正弦项消失，得到余弦积分表示：
 
 $$
@@ -150,12 +152,12 @@ f(x)=\int_0^\infty A(\omega)\cos\omega x\,d\omega,
 A(\omega)=\frac{2}{\pi}\int_0^\infty f(t)\cos\omega t\,dt.
 $$
 
-对奇函数，可采用对称归一化的正弦变换形式：
+对奇函数，只剩正弦项。若将系数 $2/\pi$ 平分给正、逆两式，另记对称归一化的正弦变换为 $B_s$，则
 
 $$
-f(x)=\sqrt{\frac{2}{\pi}}\int_0^\infty B(\omega)\sin\omega x\,d\omega,
+f(x)=\sqrt{\frac{2}{\pi}}\int_0^\infty B_s(\omega)\sin\omega x\,d\omega,
 \qquad
-B(\omega)=\sqrt{\frac{2}{\pi}}\int_0^\infty f(t)\sin\omega t\,dt.
+B_s(\omega)=\sqrt{\frac{2}{\pi}}\int_0^\infty f(t)\sin\omega t\,dt.
 $$
 
 ### 例：矩形函数
@@ -214,11 +216,56 @@ f(x)=\int_{-\infty}^{\infty}F(\omega)e^{i\omega x}\,d\omega,
 F(\omega)=\frac1{2\pi}\int_{-\infty}^{\infty}f(x)e^{-i\omega x}\,dx.
 $$
 
-其中，对于 $\omega>0$，$F(\omega)=\tfrac12[A(\omega)-iB(\omega)]$；对于 $\omega<0$，$F(\omega)=\tfrac12[A(-\omega)+iB(-\omega)]$。
+对于 $\omega>0$，$F(\omega)=\tfrac12[A(\omega)-iB(\omega)]$；对于 $\omega<0$，$F(\omega)=\tfrac12[A(-\omega)+iB(-\omega)]$。
 
-以下记 $F(\omega)=\mathcal F[f](\omega)$，上面两式分别为正变换与逆变换。其他常见的归一化方式也可采用，但一对正、逆变换的系数必须配套。
+记 $F(\omega)=\mathcal F[f](\omega)$，频率 $\omega$ 为实数。正变换给出各频率的复振幅，逆变换将各分量叠加成原函数。
 
-> **附注：**板书在复数形式下还出现了 $1/\sqrt{2\pi}$ 的系数；它属于对称归一化的一种写法。后续微分等公式使用的正变换系数为 $1/(2\pi)$，故此处列出与后续公式一致的一对变换。
+### 例　正弦商的矩形频谱
+
+设 $k>0$，$f(x)=\sin(kx)/x$，并按连续性令 $f(0)=k$。取实频率 $\lambda$。由于 $f$ 为偶函数，先在 $[-R,R]$ 上积分，虚部恰好相消。令 $R\to\infty$ 得
+
+$$
+\begin{aligned}
+F(\lambda)&=\frac1{2\pi}\lim_{R\to\infty}\int_{-R}^R\frac{\sin kx}{x}e^{-i\lambda x}\,dx\\
+&=\frac1\pi\int_0^\infty\frac{\sin kx\cos\lambda x}{x}\,dx\\
+&=\frac{I(k+\lambda)+I(k-\lambda)}{2\pi},\qquad
+I(b)=\int_0^\infty\frac{\sin bx}{x}\,dx.
+\end{aligned}
+$$
+
+**狄利克雷积分。** 引入衰减因子 $e^{-\varepsilon x}$，$\varepsilon>0$，将所得积分记作 $I_\varepsilon(b)$。对 $b$ 求导，再由 $I_\varepsilon(0)=0$ 积分回来，
+
+$$
+I_\varepsilon'(b)=\int_0^\infty e^{-\varepsilon x}\cos bx\,dx
+=\frac{\varepsilon}{\varepsilon^2+b^2},\qquad
+I_\varepsilon(b)=\arctan\frac b\varepsilon .
+$$
+
+对固定的 $b\ne0$，分部积分可将从 $R$ 起的尾积分绝对值控制在 $2/(|b|R)$ 内，对所有 $\varepsilon\ge0$ 都成立。因此可以先在有限区间令 $\varepsilon\downarrow0$，再令 $R\to\infty$，得到 $I(b)=(\pi/2)\operatorname{sgn}b$，且 $I(0)=0$。
+
+当 $|\lambda|<k$ 时两个自变量都为正，越过端点后两项异号相消。在端点恰有一项为零。
+
+$$
+\boxed{F(\lambda)=\frac{\operatorname{sgn}(k+\lambda)+\operatorname{sgn}(k-\lambda)}4
+=\begin{cases}
+1/2,&|\lambda|<k,\\
+1/4,&|\lambda|=k,\\
+0,&|\lambda|>k.
+\end{cases}}
+$$
+
+![正弦商和对应的矩形谱](assets/sinc.png)
+
+图 1.1　频谱在两个跳跃点取左右极限的平均值。端点处复积分按对称主值理解，拆成两个单侧无穷积分时，虚部各自发散。
+
+**反演检验。** 频谱上有限个点的取值不影响积分。对 $x\ne0$ 有
+
+$$
+\int_{-\infty}^{\infty}F(\lambda)e^{i\lambda x}\,d\lambda
+=\frac12\int_{-k}^k e^{i\lambda x}\,d\lambda=\frac{\sin kx}{x}.
+$$
+
+在 $x=0$ 处，积分等于矩形面积 $k$，恰好是原函数的极限值。
 
 ## 四、傅里叶变换的性质
 
@@ -252,7 +299,7 @@ $$
 
 相应地，满足条件的 $n$ 重积分对应因子 $(i\omega)^{-n}$。
 
-> **附注：**积分公式在 $\omega=0$ 处需要特别处理；若原函数不趋于零，还可能出现与 $\delta(\omega)$ 有关的项，见后面的阶跃函数例子。
+积分公式在 $\omega=0$ 处需要特别处理；若原函数不趋于零，还可能出现与 $\delta(\omega)$ 有关的项，见后面的阶跃函数例子。
 
 ### 2. 缩放、平移与频移
 
@@ -265,8 +312,6 @@ $$
 \qquad
 \mathcal F[e^{i\omega_0x}f(x)](\omega)=F(\omega-\omega_0).
 $$
-
-> **附注：**板书缩放公式中的系数写为 $1/a$；当 $a>0$ 时与上式一致。若允许 $a<0$，换元时还需考虑积分上下限的交换，系数应为 $1/|a|$。
 
 ### 3. 卷积
 
@@ -318,11 +363,11 @@ $$
 \delta(\varphi(x))=\sum_k\frac{\delta(x-x_k)}{|\varphi'(x_k)|}.
 $$
 
-> **附注：**$\delta$ 不是通常意义下由各点函数值确定的普通函数；“原点处无穷大”的说法是对集中性质的直观描述。上述等式在广义函数意义下理解。
+$\delta$ 不是通常意义下由各点函数值确定的普通函数；“原点处无穷大”的说法是对集中性质的直观描述。上述等式在广义函数意义下理解。
 
 ### 2. 阶跃函数与 $\delta$ 函数
 
-取阶跃函数
+取阶跃函数 $H$，令
 
 $$
 H(x)=\begin{cases}0,&x\leq0,\\1,&x>0.\end{cases}

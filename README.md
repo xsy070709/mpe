@@ -10,3 +10,7 @@
 1. [傅里叶变换](https://xsy070709.github.io/mpe/01-fourier-transform/)
 2. [常微分方程](https://xsy070709.github.io/mpe/02-ordinary-differential-equations/)：一阶线性方程、二阶线性方程、Euler 方程与 Laplace 变换。
 3. [弦振动与分离变量法](https://xsy070709.github.io/mpe/03-wave-equation/)，包括达朗贝尔公式、边界条件与本征值、本征函数展开和两端固定弦的自由振动。
+
+## 模拟复习
+
+[期末模拟复习十题与参考解答](https://xsy070709.github.io/mpe/04-mock-review/)已收录在讲义附录中。
